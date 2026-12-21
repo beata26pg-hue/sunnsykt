@@ -2,11 +2,12 @@ import './Header.css';
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
 import { NavLink, Link } from 'react-router-dom';
-import { Heart, Store, ShoppingCart, CalendarCheckIcon, LucideStar, User } from 'lucide-react';
+import { Heart, Store, ShoppingCart, CalendarCheckIcon, Gift } from 'lucide-react';
+import HeaderPoints from './HeaderPoints/HeaderPoints';
 
 export default function Header() {
-    const { cartItems } = useContext(CartContext);
     const { totalItems } = useContext(CartContext);
+
     return (
         <header className="site-header">
             <div className="header-inner">
@@ -18,12 +19,10 @@ export default function Header() {
                 <nav className="main-nav">
                     <NavLink to="/butikk"><Store />Butikk</NavLink>
                     <NavLink to="/arrangementer"><CalendarCheckIcon />Tilbud</NavLink>
-                    <NavLink className="yellow" to="/om-oss"><LucideStar fill='#FC6604' />Dagens overaskelse</NavLink>
+                    <NavLink className="yellow" to="/om-oss"><Gift />Dagens overaskelse</NavLink>
                 </nav>
                 <div className="nav-action">
-                    <button type="button" aria-label="Favoritter">
-                        <User fill='#0f3b19' />
-                    </button>
+                    <HeaderPoints />
                     <Link to="/handlekurv" className="cart-link">
                         <ShoppingCart />
                         <span className="cart-count">{totalItems}</span>

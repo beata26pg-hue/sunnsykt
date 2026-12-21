@@ -1,20 +1,18 @@
 .shipping-progress {
     padding: 20px;
-    background: #fff;
+    background: var(--color-surface);
     border-radius: 16px;
-    max-width: 280px;
+    width: 280px;
 }
 
-.shipping-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--color-primary);
-}
 
 .shipping-header h3 {
     margin: 0;
     font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-primary);
 }
 
 .shipping-header p {
@@ -43,4 +41,38 @@
     margin-top: 8px;
     font-size: 0.75rem;
     color: var(--color-muted);
+}
+
+.healthy-confetti {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.confetti-item {
+    position: absolute;
+    top: -50px;
+    font-size: 30px;
+    opacity: 0;
+    animation: veggie-confetti 3s ease-in forwards;
+}
+
+@keyframes veggie-confetti {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(110vh) rotate(720deg) scale(1.2);
+    }
 }

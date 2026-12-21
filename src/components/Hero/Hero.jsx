@@ -5,9 +5,9 @@ import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
 
 
-export default function Hero({ title, description, src, alt, message = "Sunn mat. Usunn humor. Gode valg!" }) {
+export default function Hero({ title, description, src, alt, isProductPage = false, message = "Sunn mat. Usunn humor. Gode valg!" }) {
     const { totalPoints } = useContext(CartContext);
-
+    const isUnlocked = totalPoints >= 200;
     return (
         <section className="hero">
             <div className="container">
@@ -15,12 +15,21 @@ export default function Hero({ title, description, src, alt, message = "Sunn mat
                     <h1>{title}</h1>
                     <p>{description}</p>
                 </div>
-
                 <MascotSpeechBubble
-                    src={src}
-                    alt={alt}
-                    message={message}
+                    src={
+                        isUnlocked && !isProductPage
+                            ? `${import.meta.env.BASE_URL}mascot/dance.webp`
+                            : src
+                    }
+                    alt="Sunnsykt-maskoten"
+                    message={
+                        isUnlocked && !isProductPage
+                            ? "JIPPI! Du har låst opp gratis frakt! 🎉"
+                            : message
+                    }
                 />
+
+
 
                 <ShippingProgress
                     currentPoints={totalPoints}
