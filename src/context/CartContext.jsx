@@ -58,6 +58,14 @@ export function CartProvider({ children }) {
         0
     );
 
+    //poeng for fri frakt
+    const totalPoints = cartItems.reduce(
+        (total, item) => total + item.points * item.quantity,
+        0
+    );
+    const freeShippingUnlocked = totalPoints >= 100;
+
+    const pointsRemaining = Math.max(100 - totalPoints, 0);
     return (
         //deler state med alle komponentene som ligger innenfor Provide
         <CartContext.Provider
@@ -66,7 +74,10 @@ export function CartProvider({ children }) {
                 addToCart,
                 removeFromCart,
                 updateQuantity,
-                totalItems
+                totalItems,
+                totalPoints,
+                freeShippingUnlocked,
+                pointsRemaining
             }}
         >
             {children}

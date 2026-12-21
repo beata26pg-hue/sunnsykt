@@ -1,8 +1,13 @@
 import "./Hero.css";
 import MascotSpeechBubble from "../MascotSpeechBubble/MascotSpeechBubble";
 import ShippingProgress from "../ShippingProgress/ShippingProgress";
+import { useContext } from 'react';
+import { CartContext } from '../../context/CartContext';
+
 
 export default function Hero({ title, description, src, alt, message = "Sunn mat. Usunn humor. Gode valg!" }) {
+    const { totalPoints } = useContext(CartContext);
+
     return (
         <section className="hero">
             <div className="container">
@@ -18,8 +23,8 @@ export default function Hero({ title, description, src, alt, message = "Sunn mat
                 />
 
                 <ShippingProgress
-                    currentPoints={75}
-                    targetPoints={100}
+                    currentPoints={totalPoints}
+                    targetPoints={200}
                 />
             </div>
         </section>
