@@ -31,9 +31,12 @@ export default function ProductCard({
             <div className="product-info">
                 <h3>{product.name}</h3>
                 <p>{product.weight}</p>
+
+            </div>
+            <div className="product-actions">
+
                 <span className="product-points">
                     +{product.points} poeng
-
                 </span>
                 <span className="product-fav">
                     <button type="button" className="btn btn-fav">

@@ -11,6 +11,7 @@
   /* Accent colors */
   --color-accent: #C58A45;
   --color-accent-coral: #B9826D;
+  --color-points: #DCE3D3;
 
   /* Text */
   --color-text: #292B26;
@@ -18,7 +19,7 @@
   --color-white: #FFFFFF;
 
   /* Borders */
-  --color-border: #DED6CA;
+  --color-border: #E5E5DC;
 
   /* Shadows */
   --shadow:
