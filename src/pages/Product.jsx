@@ -25,6 +25,7 @@ export default function Product() {
     return (
         <section className="product-details">
             <Hero
+                isProductPage={true}
                 title="Sunnsykt gode valg starter her!"
                 description="Oppdag smakfulle favoritter, finn inspirasjon og samle poeng mens du handler."
                 src={`${import.meta.env.BASE_URL}${getMascotImage(product.points)}`}

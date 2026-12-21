@@ -74,11 +74,11 @@ h1,
 h2 {
   font-family: var(--heading);
   font-weight: 500;
-  color: var(--text-h);
+  color: var(--color-primary);
 }
 
 h1 {
-  font-size: 56px;
+  font-size: 46px;
   letter-spacing: -1.68px;
   margin: 32px 0;
 
