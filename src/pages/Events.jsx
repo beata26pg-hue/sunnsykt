@@ -1,13 +1,47 @@
 import Hero from "../components/Hero/Hero";
+import { events } from "../data/events";
+
 export default function Events() {
     return (
-        <div>
+        <div className="events-page">
             <Hero
-                title="Sunnsykt gode valg starter her!"
-                description="Oppdag smakfulle favoritter, finn inspirasjon og samle poeng mens du handler."
+                title="Det skjer noe sunt hos oss!"
+                description="Se kommende temadager, arrangementer og små overraskelser hos Sunnsykt godt."
                 src={`${import.meta.env.BASE_URL}mascot/inspect.webp`}
-                alt="Maskoten ønsker velkommen"
+                alt="Maskoten presenterer kommende arrangementer"
             />
+
+            <section className="events-list">
+                <h2>Kommende arrangementer</h2>
+
+                <div className="events-grid">
+                    {events.map((event) => (
+                        <article key={event.id} className="event-card">
+                            <img
+                                src={`${import.meta.env.BASE_URL}${event.image.replace(/^\//, "")}`}
+                                alt={event.title}
+                            />
+
+                            <div className="event-content">
+                                <span className="event-category">
+                                    {event.category}
+                                </span>
+
+                                <h3>{event.title}</h3>
+                                <p>{event.description}</p>
+
+                                <time className="event-date" dateTime={event.date}>
+                                    {new Date(event.date + "T12:00:00").toLocaleDateString("nb-NO", {
+                                        day: "numeric",
+                                        month: "long",
+                                        year: "numeric"
+                                    })}
+                                </time>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
         </div>
     );
 }
