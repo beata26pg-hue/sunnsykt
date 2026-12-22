@@ -54,7 +54,7 @@
 }
 
 .main-nav a.yellow {
-    color: var(--color-accent)
+    color: var(--color-primary-hover)
 }
 
 .main-nav a.active {
@@ -71,4 +71,21 @@
         border: none;
         background-color: transparent;
     }
+}
+
+@media (max-width: 1080px) {
+    .hero {
+        display: none;
+    }
+
+    .logo img {
+        width: 160px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .main-nav a span {
+        display: none;
+    }
+
 }

@@ -42,37 +42,3 @@
     font-size: 0.75rem;
     color: var(--color-muted);
 }
-
-.healthy-confetti {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 9999;
-}
-
-.confetti-item {
-    position: absolute;
-    top: -50px;
-    font-size: 30px;
-    opacity: 0;
-    animation: veggie-confetti 3s ease-in forwards;
-}
-
-@keyframes veggie-confetti {
-    0% {
-        opacity: 0;
-        transform: translateY(0) rotate(0deg) scale(0.5);
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(110vh) rotate(720deg) scale(1.2);
-    }
-}

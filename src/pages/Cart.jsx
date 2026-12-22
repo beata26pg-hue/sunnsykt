@@ -35,26 +35,27 @@ export default function Cart() {
                                 <div className="cart-item-info">
                                     <h3>{item.name}</h3>
                                     <p>{item.price} kr</p>
-                                    <div className="quantity">
-                                        <button
-                                            onClick={() =>
-                                                updateQuantity(item.id, item.quantity - 1)
-                                            }
-                                        >
-                                            <Minus width={18} height={18} />
-                                        </button>
+                                    {item.price > 0 &&
+                                        <div className="quantity">
+                                            <button
+                                                onClick={() =>
+                                                    updateQuantity(item.id, item.quantity - 1)
+                                                }
+                                            >
+                                                <Minus width={18} height={18} />
+                                            </button>
 
-                                        <span>{item.quantity}</span>
+                                            <span>{item.quantity}</span>
 
-                                        <button
-                                            onClick={() =>
-                                                updateQuantity(item.id, item.quantity + 1)
-                                            }
-                                        >
-                                            <Plus width={18} height={18} />
-                                        </button>
-                                    </div>
-
+                                            <button
+                                                onClick={() =>
+                                                    updateQuantity(item.id, item.quantity + 1)
+                                                }
+                                            >
+                                                <Plus width={18} height={18} />
+                                            </button>
+                                        </div>
+                                    }
                                 </div>
 
                                 <p className="cart-item-price">

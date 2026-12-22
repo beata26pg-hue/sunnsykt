@@ -1,12 +1,15 @@
+
 import './Header.css';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { CartContext } from '../../context/CartContext';
 import { NavLink, Link } from 'react-router-dom';
 import { Heart, Store, ShoppingCart, CalendarCheckIcon, Gift } from 'lucide-react';
 import HeaderPoints from './HeaderPoints/HeaderPoints';
+import DailySurprise from '../DailySurprise/DailySurprise';
 
 export default function Header() {
     const { totalItems } = useContext(CartContext);
+    const [showSurprise, setShowSurprise] = useState(false);
 
     return (
         <header className="site-header">
@@ -17,10 +20,19 @@ export default function Header() {
                 </Link>
 
                 <nav className="main-nav">
-                    <NavLink to="/butikk"><Store />Butikk</NavLink>
-                    <NavLink to="/arrangementer"><CalendarCheckIcon />Tilbud</NavLink>
-                    <NavLink className="yellow" to="/om-oss"><Gift />Dagens overaskelse</NavLink>
+                    <NavLink to="/butikk"><Store /><span>Butikk</span></NavLink>
+                    <NavLink to="/arrangementer"><CalendarCheckIcon /><span>Tilbud</span></NavLink>
+
+                    <button
+                        type="button"
+                        className="yellow"
+                        onClick={() => setShowSurprise(true)}
+                    >
+                        <Gift />
+                        <span>Dagens overraskelse</span>
+                    </button>
                 </nav>
+
                 <div className="nav-action">
                     <HeaderPoints />
                     <Link to="/handlekurv" className="cart-link">
@@ -28,13 +40,15 @@ export default function Header() {
                         <span className="cart-count">{totalItems}</span>
                     </Link>
                     <button type="button" aria-label="Favoritter">
-                        <Heart color='#BA1108' />
+                        <Heart color="#BA1108" />
                     </button>
                 </div>
 
-
+                {showSurprise && (
+                    <DailySurprise onClose={() => setShowSurprise(false)} />
+                )}
 
             </div>
         </header>
-    )
+    );
 }

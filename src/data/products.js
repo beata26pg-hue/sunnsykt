@@ -1061,5 +1061,41 @@ export const products = [
         "labels": [
             "hverdagsmat"
         ]
+    },
+    {
+        "id": 999,
+        "slug": "bonuspoeng",
+        "name": "Bonuspoeng",
+        "image": "/mascot/free-ship.webp",
+        "price": 0,
+        "points": 10,
+        "quantity": 1,
+        "type": "bonus",
+        "hidden": true,
+        "fixedQuantity": true
+    },
+    {
+        "id": 998,
+        "slug": "gratis-brokkoli",
+        "name": "Gratis brokkoli",
+        "image": "/images/products/product7.jpg",
+        "price": 0,
+        "points": 0,
+        "quantity": 1,
+        "type": "bonus",
+        "hidden": true,
+        "fixedQuantity": true
+    },
+    {
+        "id": 997,
+        "slug": "gratis-jordbaer",
+        "name": "Gratis jordbær",
+        "image": "/images/products/product4.jpg",
+        "price": 0,
+        "points": 0,
+        "quantity": 1,
+        "type": "bonus",
+        "hidden": true,
+        "fixedQuantity": true
     }
 ]

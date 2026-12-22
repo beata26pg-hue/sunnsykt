@@ -5,6 +5,7 @@ import Hero from '../components/Hero/Hero';
 import MascotSpeechBubble from '../components/MascotSpeechBubble/MascotSpeechBubble';
 import { List, LayoutGrid } from 'lucide-react';
 import { getMascotImage } from '../utils/mascotUtils';
+
 export default function Shop() {
     const [viewMode, setViewMode] = useState('grid');
     const [sortOrder, setSortOrder] = useState('default');
@@ -38,8 +39,10 @@ export default function Shop() {
     }, []);
 
     const [hoveredProduct, setHoveredProduct] = useState(null);
-
-    const filteredProducts = products.filter((product) => {
+    const visibleProducts = products.filter(
+        (product) => product.price > 0
+    );
+    const filteredProducts = visibleProducts.filter((product) => {
         const matchesCategory =
             selectedCategories.length === 0 ||
             selectedCategories.includes(product.categorySlug);
@@ -47,7 +50,7 @@ export default function Shop() {
         const matchesSearch =
             product.name.toLowerCase().includes(searchTerm.toLowerCase());
 
-        return matchesCategory && matchesSearch;
+        return matchesCategory && matchesSearch && visibleProducts;
     });
     const handleCategoryChange = (categorySlug) => {
         setSelectedCategories((currentCategories) =>
@@ -91,9 +94,7 @@ export default function Shop() {
             />
             <div className="container shop">
                 <div className="filter">
-
                     <h3>Filter</h3>
-
                     <aside className="shop-sidebar">
 
                         <div className="search">
@@ -150,38 +151,40 @@ export default function Shop() {
                         <p className="product-count">
                             {sortedProducts.length} produkter
                         </p>
-                        <select
-                            value={sortOrder}
-                            onChange={(event) => setSortOrder(event.target.value)}
-                            aria-label="Sorter produkter"
-                        >
-                            <option value="default">Standard sortering</option>
-                            <option value="points-asc">Poeng: lavest først</option>
-                            <option value="points-desc">Poeng: høyest først</option>
-                            <option value="price-asc">Pris: lavest først</option>
-                            <option value="price-desc">Pris: høyest først</option>
-                            <option value="name-asc">Navn: A–Å</option>
-                            <option value="name-desc">Navn: Å–A</option>
-                        </select>
-                        <button
-                            type="button"
-                            className={viewMode === 'grid' ? 'active' : ''}
-                            onClick={() => setViewMode('grid')}
-                            aria-label="Gridvisning"
-                            aria-pressed={viewMode === 'grid'}
-                        >
-                            <LayoutGrid />
-                        </button>
+                        <div className='product-sort'>
+                            <select
+                                value={sortOrder}
+                                onChange={(event) => setSortOrder(event.target.value)}
+                                aria-label="Sorter produkter"
+                            >
+                                <option value="default">Standard sortering</option>
+                                <option value="points-asc">Poeng: lavest først</option>
+                                <option value="points-desc">Poeng: høyest først</option>
+                                <option value="price-asc">Pris: lavest først</option>
+                                <option value="price-desc">Pris: høyest først</option>
+                                <option value="name-asc">Navn: A–Å</option>
+                                <option value="name-desc">Navn: Å–A</option>
+                            </select>
+                            <button
+                                type="button"
+                                className={viewMode === 'grid' ? 'active' : ''}
+                                onClick={() => setViewMode('grid')}
+                                aria-label="Gridvisning"
+                                aria-pressed={viewMode === 'grid'}
+                            >
+                                <LayoutGrid />
+                            </button>
 
-                        <button
-                            type="button"
-                            className={viewMode === 'list' ? 'active' : ''}
-                            onClick={() => setViewMode('list')}
-                            aria-label="Listevisning"
-                            aria-pressed={viewMode === 'list'}
-                        >
-                            <List />
-                        </button>
+                            <button
+                                type="button"
+                                className={viewMode === 'list' ? 'active' : ''}
+                                onClick={() => setViewMode('list')}
+                                aria-label="Listevisning"
+                                aria-pressed={viewMode === 'list'}
+                            >
+                                <List />
+                            </button>
+                        </div>
                     </div>
 
 
