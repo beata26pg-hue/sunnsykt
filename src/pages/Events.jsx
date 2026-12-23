@@ -2,6 +2,14 @@ import Hero from "../components/Hero/Hero";
 import { events } from "../data/events";
 
 export default function Events() {
+    const today = new Date().toLocaleDateString("sv-SE");
+    //setter omega 3-dagen som aktiv for nå
+    const updatedEvents = events.map((event) =>
+        event.slug === "omega-3-dagen"
+            ? { ...event, date: today }
+            : event
+    );
+    //
     return (
         <div className="events-page">
             <Hero
@@ -15,7 +23,7 @@ export default function Events() {
                 <h2>Kommende arrangementer</h2>
 
                 <div className="events-grid">
-                    {events.map((event) => (
+                    {updatedEvents.map((event) => (
                         <article key={event.id} className="event-card">
                             <img
                                 src={`${import.meta.env.BASE_URL}${event.image.replace(/^\//, "")}`}
@@ -26,7 +34,9 @@ export default function Events() {
                                 <span className="event-category">
                                     {event.category}
                                 </span>
-
+                                {event.date === today && (
+                                    <span className="event-active">Aktiv i dag!</span>
+                                )}
                                 <h3>{event.title}</h3>
                                 <p>{event.description}</p>
 

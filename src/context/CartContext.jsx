@@ -1,4 +1,6 @@
 import { createContext, useState, useEffect } from 'react';
+import { events } from '../data/events';
+import { products } from '../data/products';
 export const CartContext = createContext();
 
 export function CartProvider({ children }) {
@@ -14,6 +16,26 @@ export function CartProvider({ children }) {
     useEffect(() => {
         localStorage.setItem('cart', JSON.stringify(cartItems));
     }, [cartItems]);
+    // Finn aktivt arrangement
+    const today = new Date().toLocaleDateString('nb-NO');
+
+    const activeEvent = events.find(
+        (event) => event.date === today
+    );
+
+    // Finn produkter som tilhører arrangementet
+    const eventProducts = activeEvent
+        ? products.filter((product) => product.event === activeEvent.id)
+        : [];
+
+    const eventProductCount = new Set(
+        cartItems
+            .filter((item) => item.event === activeEvent?.id)
+            .map((item) => item.id)
+    ).size;
+
+    const eventRewardUnlocked = eventProductCount >= 3;
+
     //currentItems - produkter i gandlekurv
     const addToCart = (product) => {
         setCartItems((currentItems) => {
@@ -77,7 +99,11 @@ export function CartProvider({ children }) {
                 totalItems,
                 totalPoints,
                 freeShippingUnlocked,
-                pointsRemaining
+                pointsRemaining,
+                activeEvent,
+                eventProducts,
+                eventProductCount,
+                eventRewardUnlocked
             }}
         >
             {children}

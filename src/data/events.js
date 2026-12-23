@@ -3,10 +3,11 @@ export const events = [
         id: 3,
         slug: "omega-3-dagen",
         title: "Omega-3-dagen",
-        date: "2027-01-05",
+        date: "2026-12-22",
         description: "Oppdag gode kilder til omega-3! Kjøp utvalgte produkter og få en ekstra liten gave med på kjøpet.",
         image: "/images/events/omega.png",
-        category: "Temadag"
+        category: "Temadag",
+        product: 2,
     },
     {
         id: 1,
@@ -15,7 +16,9 @@ export const events = [
         date: "2027-01-16",
         description: "Fyll på med frisk frukt og grønt som inneholder vitamin C. Kjøp utvalgte produkter og få en liten overraskelse på kjøpet!",
         image: "/images/events/c-vitamin.png",
-        category: "Temadag"
+        category: "Temadag",
+        product: 55,
+
     },
     {
         id: 2,
@@ -24,7 +27,9 @@ export const events = [
         date: "2027-01-25",
         description: "Vi setter fokus på grønne grønnsaker og nye favoritter. Kjøp utvalgte grønne produkter og få en gratis overraskelse!",
         image: "/images/events/green.png",
-        category: "Temadag"
+        category: "Temadag",
+        product: 5,
+
     },
 
 ];

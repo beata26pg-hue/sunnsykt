@@ -74,7 +74,7 @@ export const products = [
         "inStock": true,
         "labels": [
             "sunnere-alternativ"
-        ]
+        ],
     },
     {
         "id": 3,
@@ -193,7 +193,9 @@ export const products = [
         "inStock": true,
         "labels": [
             "sunnere-alternativ"
-        ]
+        ],
+        "event": 3
+
     },
     {
         "id": 10,
@@ -227,7 +229,9 @@ export const products = [
         "inStock": true,
         "labels": [
             "sunnere-alternativ"
-        ]
+        ],
+        "event": 3
+
     },
     {
         "id": 12,
@@ -244,7 +248,9 @@ export const products = [
         "inStock": true,
         "labels": [
             "sunnere-alternativ"
-        ]
+        ],
+        "event": 3
+
     },
     {
         "id": 13,
@@ -703,7 +709,9 @@ export const products = [
         "inStock": true,
         "labels": [
             "sunnere-alternativ"
-        ]
+        ],
+        "event": 3
+
     },
     {
         "id": 40,

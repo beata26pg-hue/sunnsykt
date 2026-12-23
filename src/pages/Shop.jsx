@@ -5,6 +5,7 @@ import Hero from '../components/Hero/Hero';
 import MascotSpeechBubble from '../components/MascotSpeechBubble/MascotSpeechBubble';
 import { List, LayoutGrid } from 'lucide-react';
 import { getMascotImage } from '../utils/mascotUtils';
+import EventCampaign from '../components/EventCampaign/EventCampaign';
 
 export default function Shop() {
     const [viewMode, setViewMode] = useState('grid');
@@ -88,6 +89,7 @@ export default function Shop() {
                 src={`${import.meta.env.BASE_URL}mascot/confident.webp`}
                 alt="Maskoten ønsker velkommen"
             />
+            <EventCampaign />
             <div
                 ref={stickyTriggerRef}
                 className="sticky-trigger"

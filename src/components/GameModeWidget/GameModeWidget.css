@@ -1,0 +1,68 @@
+.game-mode-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+}
+
+.game-mode-button {
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+.game-mode-button svg {
+    width: 28px;
+    height: 28px;
+}
+
+.game-mode-panel {
+    position: absolute;
+    right: 0;
+    bottom: 78px;
+    width: 300px;
+    padding: 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.game-mode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-mode-header h3 {
+    margin: 0;
+    color: var(--color-primary);
+}
+
+.game-mode-header button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.game-mode-panel p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.game-mode-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+}
