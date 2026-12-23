@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ShoppingCart, Heart } from 'lucide-react';
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext'
+import { GameModeContext } from '../../context/GameModeContext';
 
 export default function ProductCard({
     product,
@@ -17,12 +18,13 @@ export default function ProductCard({
         product.event &&
         product.event === activeEvent.id
     );
-    console.log(activeEvent?.id, "activeEvent?.id")
+    const { gamificationEnabled } = useContext(GameModeContext);
+
     return (
         <div
             className={`product-card 
     ${viewMode === 'list' ? 'product-card-list' : ''} 
-    ${isEventProduct ? 'event-product' : ''}`}
+    ${isEventProduct && gamificationEnabled ? 'event-product' : ''}`}
         >            <Link
             to={`/produkt/${product.slug}`}
 

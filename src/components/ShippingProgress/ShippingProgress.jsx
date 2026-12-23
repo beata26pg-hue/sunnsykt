@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useContext } from "react";
 import { Truck } from "lucide-react";
 import "./ShippingProgress.css";
 import { celebrate } from "../../utils/celebrationsUtils";
+import { GameModeContext } from '../../context/GameModeContext';
 
 
 export default function ShippingProgress({ currentPoints, targetPoints }) {
@@ -9,6 +10,7 @@ export default function ShippingProgress({ currentPoints, targetPoints }) {
         (currentPoints / targetPoints) * 100,
         100
     );
+    const { gamificationEnabled } = useContext(GameModeContext);
 
     const remainingPoints = Math.max(targetPoints - currentPoints, 0);
     const isUnlocked = currentPoints >= targetPoints;
@@ -22,27 +24,27 @@ export default function ShippingProgress({ currentPoints, targetPoints }) {
     useEffect(() => {
         const wasUnlocked = previousPoints.current >= targetPoints;
 
-        if (!wasUnlocked && isUnlocked) {
+        if (!wasUnlocked && isUnlocked && gamificationEnabled) {
             setShowCelebration(true);
             celebrate();
         }
-        if (!isUnlocked) {
+        if (!isUnlocked || !gamificationEnabled) {
             setShowCelebration(false);
         }
 
         previousPoints.current = currentPoints;
-    }, [currentPoints, targetPoints, isUnlocked]);
+    }, [currentPoints, targetPoints, isUnlocked, gamificationEnabled]);
 
     // Fjerner feiringen etter 3,5 sekunder
     useEffect(() => {
-        if (!showCelebration) return;
+        if (!showCelebration || !gamificationEnabled) return;
 
         const timer = setTimeout(() => {
             setShowCelebration(false);
         }, 3500);
 
         return () => clearTimeout(timer);
-    }, [showCelebration]);
+    }, [showCelebration, gamificationEnabled]);
 
     return (
         <div className="shipping-progress">

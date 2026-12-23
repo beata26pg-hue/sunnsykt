@@ -5,6 +5,7 @@ import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
 import { products } from '../../data/products';
 import { ShoppingCart } from 'lucide-react';
+import { GameModeContext } from '../../context/GameModeContext';
 
 export default function EventCampaign() {
 
@@ -15,6 +16,7 @@ export default function EventCampaign() {
         addToCart,
         cartItems
     } = useContext(CartContext);
+    const { gamificationEnabled } = useContext(GameModeContext);
     const today = new Date().toLocaleDateString('sv-SE');
 
     const activeEvent = events.find(
@@ -24,8 +26,6 @@ export default function EventCampaign() {
     const reward = activeEvent
         ? products.find((product) => product.id === activeEvent.product)
         : null;
-    const gamificationEnabled = true;
-    console.log(reward);
     const rewardIsAdded = reward && cartItems.some(
         (item) => item.id === reward.id
     );

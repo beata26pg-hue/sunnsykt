@@ -1,16 +1,22 @@
 
 import './Header.css';
-import { useContext, useState } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { CartContext } from '../../context/CartContext';
 import { NavLink, Link } from 'react-router-dom';
 import { Heart, Store, ShoppingCart, CalendarCheckIcon, Gift } from 'lucide-react';
 import HeaderPoints from './HeaderPoints/HeaderPoints';
 import DailySurprise from '../DailySurprise/DailySurprise';
+import { GameModeContext } from '../../context/GameModeContext';
 
 export default function Header() {
     const { totalItems } = useContext(CartContext);
     const [showSurprise, setShowSurprise] = useState(false);
-
+    const { gamificationEnabled } = useContext(GameModeContext);
+    useEffect(() => {
+        if (!gamificationEnabled) {
+            setShowSurprise(false);
+        }
+    }, [gamificationEnabled]);
     return (
         <header className="site-header">
             <div className="header-inner">
@@ -22,15 +28,15 @@ export default function Header() {
                 <nav className="main-nav">
                     <NavLink to="/butikk"><Store /><span>Butikk</span></NavLink>
                     <NavLink to="/arrangementer"><CalendarCheckIcon /><span>Tilbud</span></NavLink>
-
-                    <button
+                    {gamificationEnabled && <button
                         type="button"
                         className="yellow"
                         onClick={() => setShowSurprise(true)}
                     >
                         <Gift />
                         <span>Dagens overraskelse</span>
-                    </button>
+                    </button>}
+
                 </nav>
 
                 <div className="nav-action">
