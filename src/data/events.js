@@ -3,11 +3,11 @@ export const events = [
         id: 3,
         slug: "omega-3-dagen",
         title: "Omega-3-dagen",
-        date: "2026-12-22",
+        date: "2026-12-23",
         description: "Oppdag gode kilder til omega-3! Kjøp utvalgte produkter og få en ekstra liten gave med på kjøpet.",
         image: "/images/events/omega.png",
         category: "Temadag",
-        product: 2,
+        product: 996,
     },
     {
         id: 1,

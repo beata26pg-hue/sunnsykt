@@ -17,7 +17,7 @@ export function CartProvider({ children }) {
         localStorage.setItem('cart', JSON.stringify(cartItems));
     }, [cartItems]);
     // Finn aktivt arrangement
-    const today = new Date().toLocaleDateString('nb-NO');
+    const today = new Date().toLocaleDateString('sv-SE');
 
     const activeEvent = events.find(
         (event) => event.date === today
@@ -35,6 +35,20 @@ export function CartProvider({ children }) {
     ).size;
 
     const eventRewardUnlocked = eventProductCount >= 3;
+    //Frjern reward automatisk
+    const rewardProductId = activeEvent?.product;
+
+    useEffect(() => {
+        if (!rewardProductId || eventRewardUnlocked) {
+            return;
+        }
+
+        setCartItems((currentItems) =>
+            currentItems.filter(
+                (item) => item.id !== rewardProductId
+            )
+        );
+    }, [eventRewardUnlocked, rewardProductId]);
 
     //currentItems - produkter i gandlekurv
     const addToCart = (product) => {

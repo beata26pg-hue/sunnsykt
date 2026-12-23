@@ -114,6 +114,11 @@
     right: 10px;
 }
 
+.product-card.event-product {
+    border: 2px solid var(--color-primary);
+    position: relative;
+}
+
 @media (max-width: 900px) {
     .product-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));

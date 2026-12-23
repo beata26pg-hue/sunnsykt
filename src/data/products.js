@@ -1105,5 +1105,22 @@ export const products = [
         "type": "bonus",
         "hidden": true,
         "fixedQuantity": true
+    },
+    {
+        "id": 996,
+        "slug": "gratis-avokado",
+        " name": "Gratis avokado",
+        "category": "Bonus",
+        "price": 0,
+        "weight": "1 stk",
+        "description": "En liten premie fra Omega-3-dagen!",
+        "image": "/images/products/product2.jpg",
+        "badge": null,
+        "points": 0,
+        "inStock": true,
+        "labels": [],
+        "type": "reward",
+        "hidden": true,
+        "fixedQuantity": true
     }
 ]

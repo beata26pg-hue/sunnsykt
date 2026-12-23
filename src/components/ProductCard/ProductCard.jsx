@@ -5,18 +5,24 @@ import { ShoppingCart, Heart } from 'lucide-react';
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext'
 
-
 export default function ProductCard({
     product,
     viewMode,
     onMouseEnter,
     onMouseLeave
 }) {
-    const { addToCart } = useContext(CartContext);
+    const { addToCart, activeEvent } = useContext(CartContext);
+    const isEventProduct = Boolean(
+        activeEvent &&
+        product.event &&
+        product.event === activeEvent.id
+    );
+    console.log(activeEvent?.id, "activeEvent?.id")
     return (
         <div
-            className={`product-card ${viewMode === 'list' ? 'product-card-list' : ''}`}
-
+            className={`product-card 
+    ${viewMode === 'list' ? 'product-card-list' : ''} 
+    ${isEventProduct ? 'event-product' : ''}`}
         >            <Link
             to={`/produkt/${product.slug}`}
 
