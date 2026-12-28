@@ -51,7 +51,7 @@ export function CartProvider({ children }) {
     }, [eventRewardUnlocked, rewardProductId]);
 
     //currentItems - produkter i gandlekurv
-    const addToCart = (product) => {
+    const addToCart = (product, quantity = 1) => {
         setCartItems((currentItems) => {
             const existingProduct = currentItems.find(
                 (item) => item.id === product.id
@@ -60,12 +60,12 @@ export function CartProvider({ children }) {
             if (existingProduct) {
                 return currentItems.map((item) =>
                     item.id === product.id
-                        ? { ...item, quantity: item.quantity + 1 }
+                        ? { ...item, quantity: item.quantity + quantity }
                         : item
                 );
             }
 
-            return [...currentItems, { ...product, quantity: 1 }];
+            return [...currentItems, { ...product, quantity }];
         });
     };
     const removeFromCart = (productId) => {
