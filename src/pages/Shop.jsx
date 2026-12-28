@@ -97,6 +97,7 @@ export default function Shop() {
             />
             <div className="container shop">
                 <div className="filter">
+                    <h3 className="filter-title">Filter</h3>
                     <button
                         type="button"
                         className="filter-toggle"
@@ -111,7 +112,6 @@ export default function Shop() {
                     </button>
 
                     <aside className={`shop-sidebar ${isFilterOpen ? 'is-open' : ''}`}>
-
                         <div className="search">
                             <input
                                 type="search"

@@ -45,8 +45,8 @@
 }
 
 .surprise-mascot img {
-    width: 125px;
-    height: 150px;
+    width: 200px;
+    height: auto;
     object-fit: contain;
 }
 
@@ -59,6 +59,11 @@
     font-family: var(--heading);
     font-size: 20px;
     text-align: center;
+}
+
+hr {
+    color: var(--color-border);
+    margin: 20px 0;
 }
 
 /* Gaveknapp */
