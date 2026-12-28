@@ -22,7 +22,9 @@ export default function Header() {
             <div className="header-inner">
 
                 <Link to="/" className="logo">
-                    <img src="/sunnsykt/logo.svg" alt="" />
+                    <img src="/sunnsykt/logo.svg" className="logo-dsktop" alt="logo" />
+                    <img src="/sunnsykt/logo-mobile.png" className="logo-mobile" alt="logo" />
+
                 </Link>
 
                 <nav className="main-nav">
@@ -30,7 +32,7 @@ export default function Header() {
                     <NavLink to="/arrangementer"><CalendarCheckIcon /><span>Tilbud</span></NavLink>
                     {gamificationEnabled && <button
                         type="button"
-                        className="yellow"
+                        className="daily"
                         onClick={() => setShowSurprise(true)}
                     >
                         <Gift />

@@ -35,7 +35,7 @@ export default function Events() {
                                     {event.category}
                                 </span>
                                 {event.date === today && (
-                                    <span className="event-active">Aktiv i dag!</span>
+                                    <span className="event-active event-category">Aktiv i dag!</span>
                                 )}
                                 <h3>{event.title}</h3>
                                 <p>{event.description}</p>

@@ -3,7 +3,7 @@ import { products, categories } from '../data/products';
 import ProductList from '../components/ProductList/ProductList';
 import Hero from '../components/Hero/Hero';
 import MascotSpeechBubble from '../components/MascotSpeechBubble/MascotSpeechBubble';
-import { List, LayoutGrid } from 'lucide-react';
+import { List, LayoutGrid, ChevronDown } from 'lucide-react';
 import { getMascotImage } from '../utils/mascotUtils';
 import EventCampaign from '../components/EventCampaign/EventCampaign';
 
@@ -12,6 +12,7 @@ export default function Shop() {
     const [sortOrder, setSortOrder] = useState('default');
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
     //product filter
     const [isSticky, setIsSticky] = useState(false);
     const stickyTriggerRef = useRef(null);
@@ -96,8 +97,20 @@ export default function Shop() {
             />
             <div className="container shop">
                 <div className="filter">
-                    <h3>Filter</h3>
-                    <aside className="shop-sidebar">
+                    <button
+                        type="button"
+                        className="filter-toggle"
+                        onClick={() => setIsFilterOpen((current) => !current)}
+                        aria-expanded={isFilterOpen}
+                    >
+                        <span>Filter</span>
+                        <ChevronDown
+                            size={20}
+                            className={isFilterOpen ? 'rotated' : ''}
+                        />
+                    </button>
+
+                    <aside className={`shop-sidebar ${isFilterOpen ? 'is-open' : ''}`}>
 
                         <div className="search">
                             <input
@@ -133,7 +146,7 @@ export default function Shop() {
                                     : "mascot/confident.webp"
                                     }`}
                                 alt="Maskoten reagerer på produktet"
-
+                                interactive={!hoveredProduct}
                             />
                         )}
                     </aside>

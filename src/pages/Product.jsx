@@ -2,17 +2,15 @@
 import { useParams } from 'react-router-dom';
 import { products } from '../data/products';
 import Hero from '../components/Hero/Hero';
-import { Plus, Minus } from 'lucide-react'
-import { useState } from 'react';
+import { Plus, Minus, Trash, ShoppingCart } from 'lucide-react';
 import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
 import { getMascotImage, getMascotMessage } from '../utils/mascotUtils';
 
 export default function Product() {
-    const { addToCart } = useContext(CartContext)
+    const { addToCart, cartItems, updateQuantity } = useContext(CartContext);
 
     const { slug } = useParams();
-    const [quantity, setQuantity] = useState(1);
 
     const product = products.find(
         (product) => product.slug === slug
@@ -21,6 +19,16 @@ export default function Product() {
     if (!product) {
         return <h1>Produktet ble ikke funnet</h1>;
     }
+
+    const cartItem = cartItems.find(
+        (item) => item.id === product.id
+    );
+
+    const quantity = cartItem?.quantity || 0;
+
+    const handleDecrease = () => {
+        updateQuantity(product.id, quantity - 1);
+    };
 
     return (
         <section className="product-details">
@@ -40,37 +48,47 @@ export default function Product() {
                         alt={product.name}
                     />
                 </div>
+
                 <div className="product-data">
+                    <p className="product-points"><Plus width={16} /> {product.points} poeng</p>
                     <h1>{product.name}</h1>
                     <p>{product.description}</p>
-                    <p className="proce">{product.price} kr</p>
+                    <p className="price">{product.price} kr</p>
                     <p>{product.weight}</p>
-                    <p><Plus /> {product.points} poeng</p>
-                    <div className="quantity-selector">
+
+                    {quantity === 0 ? (
                         <button
-                            className="btn btn-count"
+                            className="btn btn-add"
                             type="button"
-                            onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                            onClick={() => addToCart(product)}
                         >
-                            <Minus />
+                            <ShoppingCart />
+                            Legg i handlekurv
                         </button>
+                    ) : (
+                        <div className="card-quantity">
+                            <button
+                                type="button"
+                                className="btn btn-count"
+                                onClick={handleDecrease}
+                                aria-label="Reduser antall"
+                            >
+                                {quantity === 1 ? <Trash /> : <Minus />}
+                            </button>
 
-                        <span className="quantity">{quantity}</span>
+                            <span>{quantity}</span>
 
-                        <button
-                            className="btn btn-count"
-                            type="button"
-                            onClick={() => setQuantity((current) => current + 1)}
-                        >
-                            <Plus />
-                        </button>
-                    </div>
-
-                    <button className="btn btn-add" type="button" onClick={() => addToCart(product)}>
-                        Legg i handlekurv
-                    </button>
+                            <button
+                                type="button"
+                                className="btn btn-count"
+                                onClick={() => addToCart(product)}
+                                aria-label="Øk antall"
+                            >
+                                <Plus />
+                            </button>
+                        </div>
+                    )}
                 </div>
-
             </div>
         </section>
     );

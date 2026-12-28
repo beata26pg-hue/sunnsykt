@@ -6,6 +6,10 @@
     border-bottom: 1px solid #eeeae1;
 }
 
+.logo-mobile {
+    display: none;
+}
+
 .header-inner {
     max-width: 1440px;
     min-height: 68px;
@@ -41,7 +45,8 @@
     height: 68px;
 }
 
-.main-nav a {
+.main-nav a,
+.daily {
     height: 100%;
     display: flex;
     align-items: center;
@@ -53,9 +58,6 @@
     gap: 6px;
 }
 
-.main-nav a.yellow {
-    color: var(--color-primary-hover)
-}
 
 .main-nav a.active {
     border-bottom-color: #477d2d;
@@ -74,17 +76,31 @@
 }
 
 @media (max-width: 1080px) {
-    .hero {
+    .header-inner {
+        padding: 0 10px;
+    }
+
+    .main-nav {
+        gap: 10px;
+    }
+
+    .hero,
+    .logo-dsktop {
         display: none;
     }
 
     .logo img {
-        width: 160px;
-        height: auto;
+        width: auto;
+        ;
+    }
+
+    .logo-mobile {
+        display: block;
         object-fit: contain;
     }
 
-    .main-nav a span {
+    .main-nav a span,
+    .main-nav button span {
         display: none;
     }
 
