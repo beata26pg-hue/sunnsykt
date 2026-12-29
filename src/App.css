@@ -5,7 +5,7 @@
     gap: 20px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
     .shop {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -121,7 +121,7 @@
 }
 
 .filter-option input {
-    accent-color: #537b38;
+    accent-color: var(--color-primary);
     width: 14px;
     height: 14px;
     margin: 0;
@@ -295,13 +295,12 @@
         align-items: center;
         justify-content: center;
         border-radius: 10px;
-        padding: 32px;
     }
 
     .product-image img {
         display: block;
         width: 100%;
-        max-width: 450px;
+        max-width: 350px;
         height: auto;
         object-fit: contain;
     }
@@ -376,7 +375,7 @@
     .btn-add {
         background-color: var(--color-primary);
         color: var(--color-white);
-        padding: 14px 28px;
+        padding: 12px 28px;
         border: none;
         border-radius: 6px;
         font-weight: 600;

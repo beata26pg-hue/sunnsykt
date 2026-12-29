@@ -3,9 +3,10 @@ import MascotSpeechBubble from "../MascotSpeechBubble/MascotSpeechBubble";
 import ShippingProgress from "../ShippingProgress/ShippingProgress";
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
+import PointsTotal from "../MyPage/PointsTotal/PointsTotal";
 
 
-export default function Hero({ title, description, src, alt, isProductPage = false, message = "Sunn mat. Usunn humor. Gode valg!" }) {
+export default function Hero({ title, description, src, alt, isProductPage = false, showShipping = true, showMyPoints = false, message = "Sunn mat. Usunn humor. Gode valg!" }) {
     const { totalPoints } = useContext(CartContext);
     const isUnlocked = totalPoints >= 200;
     return (
@@ -29,12 +30,12 @@ export default function Hero({ title, description, src, alt, isProductPage = fal
                     }
                 />
 
-
-
-                <ShippingProgress
+                {showShipping && <ShippingProgress
                     currentPoints={totalPoints}
                     targetPoints={200}
-                />
+                />}
+                {showMyPoints && <PointsTotal />}
+
             </div>
         </section>
     );

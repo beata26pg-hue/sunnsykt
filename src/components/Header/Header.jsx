@@ -3,7 +3,7 @@ import './Header.css';
 import { useContext, useState, useEffect } from 'react';
 import { CartContext } from '../../context/CartContext';
 import { NavLink, Link } from 'react-router-dom';
-import { Heart, Store, ShoppingCart, CalendarCheckIcon, Gift } from 'lucide-react';
+import { Heart, Store, ShoppingCart, CalendarCheckIcon, Gift, User } from 'lucide-react';
 import HeaderPoints from './HeaderPoints/HeaderPoints';
 import DailySurprise from '../DailySurprise/DailySurprise';
 import { GameModeContext } from '../../context/GameModeContext';
@@ -46,6 +46,9 @@ export default function Header() {
                     <Link to="/handlekurv" className="cart-link">
                         <ShoppingCart />
                         <span className="cart-count">{totalItems}</span>
+                    </Link>
+                    <Link to="/kundeprofil" className="cart-link">
+                        <User className="user-icon" />
                     </Link>
                     <button type="button" aria-label="Favoritter">
                         <Heart color="#BA1108" />

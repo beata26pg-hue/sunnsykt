@@ -1,0 +1,29 @@
+.my-page {
+    .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    h3,
+    a {
+        display: flex;
+        gap: 10px;
+        color: var(--color-primary-hover);
+        transition: margin-right 0.2s ease;
+    }
+
+    a:hover {
+        margin-right: 4px;
+    }
+
+    .items-inline {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .items-list {
+        margin-bottom: 25px;
+    }
+}

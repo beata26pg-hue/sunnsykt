@@ -1,0 +1,88 @@
+.badge-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+
+    .badge-info {
+        flex: 1;
+
+        h4 {
+            margin: 0;
+        }
+
+        p {
+            color: var(--color-muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        span {
+            color: var(--color-primary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+    }
+
+}
+
+.badge-icon {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #E1E8D9;
+    color: var(--color-primary);
+    border: 2px solid #C5D2B9;
+    flex-shrink: 0;
+}
+
+.badge-check {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    border: 2px solid var(--color-surface);
+}
+
+.badge-card.locked {
+    background: #F1EEE8;
+    opacity: 0.7;
+
+    .badge-icon {
+        background: #E5E3DE;
+        border-color: #D4D1C9;
+        color: #85847D;
+    }
+
+    .badge-check {
+        background: #85847D;
+    }
+}
+
+@media (max-width: 600px) {
+    .badge-card {
+        gap: 12px;
+        padding: 12px;
+
+        .badge-icon {
+            width: 54px;
+            height: 54px;
+            font-size: 24px;
+        }
+    }
+}

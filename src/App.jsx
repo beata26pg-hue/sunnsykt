@@ -7,6 +7,7 @@ import Layout from './layouts/layout';
 import Shop from "./pages/Shop";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
+import MyPage from './pages/MyPage';
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
             <Route path="/" element={<Shop />} />
             <Route path="/butikk" element={<Shop />} />
             <Route path="/produkt/:slug" element={<Product />} />
+            <Route path="/kundeprofil" element={<MyPage />} />
             <Route path="/handlekurv" element={<Cart />} />
             <Route path="/arrangementer" element={<Events />} />
           </Route>

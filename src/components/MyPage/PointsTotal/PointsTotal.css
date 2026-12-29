@@ -1,0 +1,65 @@
+.points-progress {
+    padding: 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    width: 280px;
+    box-shadow: var(--shadow);
+}
+
+.points-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+
+    >svg {
+        color: var(--color-accent);
+        margin-top: 4px;
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    p.points {
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--color-primary);
+        line-height: 1.2;
+        margin: 6px 0 0;
+    }
+}
+
+.points-footer {
+    margin-top: 18px;
+
+    .points-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--color-muted);
+        margin-bottom: 8px;
+    }
+
+    .progress-track {
+        height: 8px;
+        background: var(--color-surface-soft);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--color-primary);
+        border-radius: inherit;
+        transition: width 0.4s ease;
+    }
+
+    >p {
+        font-size: 12px;
+        color: var(--color-muted);
+        margin: 8px 0 0;
+    }
+}

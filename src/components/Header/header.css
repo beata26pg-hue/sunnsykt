@@ -58,6 +58,11 @@
     gap: 6px;
 }
 
+.user-icon {
+    background-color: var(--color-icons-bg);
+    padding: 10px;
+    border-radius: 50%;
+}
 
 .main-nav a.active {
     border-bottom-color: #477d2d;

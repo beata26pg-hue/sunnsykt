@@ -1,15 +1,28 @@
 .mascot-speech {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.mascot-image img {
-    display: block;
-    width: 220px;
-    height: 220px;
-    object-fit: contain;
+.mascot-image {
+    position: relative;
+    margin-left: -120px;
+
+    img {
+        animation: mascot-fade 0.4s ease-in-out;
+        display: block;
+        width: 220px;
+        height: 220px;
+        object-fit: contain;
+    }
+}
+
+.shop-sidebar {
+    .mascot-image {
+        position: relative;
+        margin-left: 0;
+    }
+
 }
 
 .speech-bubble {
@@ -40,10 +53,6 @@
     font-size: 0.95rem;
     line-height: 1.5;
     font-weight: 600;
-}
-
-.mascot-image img {
-    animation: mascot-fade 0.4s ease-in-out;
 }
 
 @keyframes mascot-fade {

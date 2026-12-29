@@ -17,6 +17,8 @@
         background-size: cover;
         margin-top: 0;
         padding-top: 20px;
+        display: grid;
+        grid-template-columns: 1fr 2fr auto;
 
     }
 }
@@ -29,9 +31,9 @@
 }
 
 .hero-content h1 {
-    font-size: clamp(1.6rem, 1.5vw, 2rem);
-    line-height: 1;
-    margin-bottom: 16px;
+    font-size: clamp(30px, 3vw, 36px);
+    line-height: 1.2;
+    font-family: var(--heading);
     font-weight: 600;
 }
 
