@@ -48,10 +48,9 @@ Technologies
 - localStorage:Persistence of selected client-side data.
 
 Project structure
-
+```text
 src/
 ├── assets/
-│
 ├── components/
 │   ├── DailySurprise/
 │   ├── EventCampaign/
@@ -60,44 +59,37 @@ src/
 │   ├── Header/
 │   ├── Hero/
 │   ├── MascotSpeechBubble/
-│   │
 │   ├── MyPage/
 │   │   ├── Badges/
 │   │   ├── Bonuses/
 │   │   ├── PointsTotal/
 │   │   ├── ShoppingHistory/
 │   │   └── MyPage.css
-│   │
 │   ├── PointsProgress/
 │   ├── ProductCard/
 │   ├── ProductList/
 │   ├── Search/
 │   └── ShippingProgress/
-│
 ├── context/
 │   ├── CartContext.jsx
 │   └── GameModeContext.jsx
-│
 ├── data/
 │   ├── products.js
 │   └── events.js
-│
 ├── layouts/
 │   └── layout.jsx
-│
 ├── pages/
 │   ├── Shop.jsx
 │   ├── Product.jsx
 │   ├── Cart.jsx
 │   ├── Events.jsx
 │   └── MyPage.jsx
-│
 ├── utils/
-│
 ├── App.css
 ├── App.jsx
 ├── index.css
 └── main.jsx
+```
 
 State management
 
